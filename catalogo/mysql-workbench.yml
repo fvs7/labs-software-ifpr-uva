@@ -12,3 +12,4 @@ instalacao:
 depende: []
 instalado_em: []
 aliases: [workbench, mysql]
+detectar: ["mysql workbench", "^mysql-workbench"]

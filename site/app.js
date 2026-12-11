@@ -4,6 +4,7 @@ const GB = 1024;
 const fmtGB = (mb) => (mb / GB).toLocaleString("pt-BR", { maximumFractionDigits: mb < 10 * GB ? 1 : 0 }) + " GB";
 const fmtTam = (mb) => (mb >= GB ? fmtGB(mb) : `${mb} MB`);
 const fmtData = (iso) => (iso ? new Date(iso + "T12:00:00").toLocaleDateString("pt-BR", { day: "2-digit", month: "short" }) : "");
+const fmtDataHora = (txt) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(txt || ""); return m ? `${m[3]}/${m[2]}/${m[1]}` : (txt || ""); };
 const pct = (parte, total) => `${Math.max(0, (parte / total) * 100)}%`;
 const el = (tag, attrs = {}, ...filhos) => {
   const n = document.createElement(tag);
@@ -61,6 +62,19 @@ function desenharLabs() {
     n.querySelector(".lab-nome").textContent = lab.nome;
     n.querySelector(".lab-info").textContent = `${lab.so_descricao}, ${lab.maquinas} máquinas`;
 
+    if (lab.maquina) {
+      const m = lab.maquina;
+      const hw = n.querySelector(".lab-hw");
+      const partes = [
+        m.cpu,
+        m.ram_gb ? `${m.ram_gb} GB RAM` : "",
+        m.disco_total_gb ? `${m.disco_tipo ? m.disco_tipo + " " : "disco "}${Math.round(m.disco_total_gb)} GB` : "",
+      ].filter(Boolean);
+      hw.textContent = partes.join(" · ");
+      hw.append(el("small", { text: ` — medido em ${fmtDataHora(m.coletado_em)}${m.modelo ? " (" + m.modelo + ")" : ""}` }));
+      hw.hidden = false;
+    }
+
     const livre = n.querySelector(".disco-livre");
     livre.textContent = fmtGB(Math.max(d.livre_mb, 0));
     livre.append(el("small", { text: "livres por máquina" }));
@@ -103,6 +117,19 @@ function desenharLabs() {
         el("span", { class: `amostra s-${p.grupo}`, title: GRUPO_TEXTO[p.grupo] }),
         el("span", {}, p.nome, p.dependencia ? el("span", { class: "dep", text: "  (necessário para outro programa)" }) : null),
         el("span", { class: "tam", text: (p.estimado ? "~" : "") + fmtTam(p.tamanho_mb) })));
+    }
+
+    const outros = lab.outros_programas || [];
+    if (outros.length) {
+      const det = n.querySelector(".lab-outros");
+      det.querySelector("summary").textContent = `Outros ${outros.length} programas já na imagem`;
+      const ul = det.querySelector(".lista-outros");
+      for (const p of outros) {
+        ul.append(el("li", {},
+          el("span", {}, p.nome, p.versao && !p.nome.includes(p.versao) ? el("span", { class: "dep", text: `  ${p.versao}` }) : null),
+          el("span", { class: "tam", text: p.tamanho_mb ? fmtTam(p.tamanho_mb) : "" })));
+      }
+      det.hidden = false;
     }
 
     const script = n.querySelector(".lab-script");
@@ -211,3 +238,4 @@ function prepararBusca(urlPedido) {
 }
 
 iniciar();
+

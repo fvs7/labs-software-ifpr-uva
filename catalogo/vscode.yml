@@ -12,3 +12,4 @@ instalacao:
 depende: []
 instalado_em: [lab1, lab2, lab3]
 aliases: [vs code, vscode, visual studio code]
+detectar: ["visual studio code", "^code$"]

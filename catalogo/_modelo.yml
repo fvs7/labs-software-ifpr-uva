@@ -15,3 +15,5 @@ instalacao:
 depende: []               # ids de outros itens do catálogo (runtime compartilhado conta uma vez só)
 instalado_em: []          # labs onde já está na imagem atual: [lab1, lab2]
 aliases: []               # outros nomes que o professor pode digitar
+# detectar: ['regex']     # opcional: como achar o programa na lista medida (maquinas/*.json).
+#                         # Sem isto, usa nome/id/aliases como palavras inteiras.

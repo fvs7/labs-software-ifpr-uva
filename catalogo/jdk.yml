@@ -12,3 +12,4 @@ instalacao:
 depende: []
 instalado_em: [lab1]
 aliases: [java, jdk, jre, openjdk, temurin]
+detectar: ['\bjdk\b', 'temurin', 'openjdk', '^java \d+ update', '^default-jdk']

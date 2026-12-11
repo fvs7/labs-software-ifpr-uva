@@ -50,6 +50,8 @@ Atualizar painel (Action) ──►  site no GitHub Pages  (data.json)
 | `catalogo/*.yml` | Um arquivo por programa: tamanho medido, comando de instalação, dependências, onde já está instalado |
 | `.github/ISSUE_TEMPLATE/pedido-software.yml` | O formulário do professor |
 | `ferramentas/build.py` | Lê pedidos + catálogo, calcula o disco, gera o painel e os scripts |
+| `maquinas/<lab>.json` | Configuração **medida** da máquina-modelo (hardware, disco real, programas instalados) |
+| `ferramentas/coletar-config.ps1` / `.sh` | Geram o `maquinas/<lab>.json` na máquina-modelo |
 | `gerado/` | Scripts de instalação por laboratório — **não editar à mão** |
 | `site/` | O painel (HTML/CSS/JS puro, sem build) |
 
@@ -66,6 +68,28 @@ Atualizar painel (Action) ──►  site no GitHub Pages  (data.json)
    espaço que sistema e perfis ocupam hoje (`Get-PSDrive C` / `df -h /` na máquina-modelo).
 7. Confira `instalado_em` no catálogo, para o painel começar mostrando a realidade.
 8. *Actions → Atualizar painel → Run workflow*.
+
+### Subir a configuração real de um laboratório
+
+Substitui as estimativas `CONFERIR` do `labs.yml` pelo que a máquina tem de verdade.
+
+1. Na máquina-modelo, logo após regravar a imagem, copie o coletor de `ferramentas/` e rode:
+   - Windows (PowerShell como Administrador):
+     `powershell -ExecutionPolicy Bypass -File .\coletar-config.ps1 -Lab lab1`
+   - Linux: `sudo bash coletar-config.sh lab4`
+2. Suba o `labN.json` para `maquinas/` (*Add file → Upload files*) e rode *Actions → Atualizar painel → Run workflow*
+   (ou acrescente `"maquinas/**"` em `paths:` de `.github/workflows/painel.yml` para ser automático).
+
+O que muda com o arquivo medido:
+- disco total e ocupação vêm da máquina (o "sistema" passa a ser o espaço usado menos os
+  programas do catálogo); atualizações e perfis continuam como reserva de crescimento (`labs.yml`);
+- programas do catálogo encontrados na máquina contam como instalados (o log da Action avisa para
+  acrescentar o lab em `instalado_em`);
+- o painel mostra CPU, RAM e tipo de disco, e a lista "outros programas já na imagem";
+- se o sistema medido não bater com `so:` do `labs.yml`, a Action avisa no log.
+
+Número de série e hostname ficam no JSON mas **não** vão para o painel.
+Para conferir localmente: `python3 ferramentas/build.py --maquinas testes/maquinas-exemplo --saida _site`.
 
 ### Rotina de triagem
 

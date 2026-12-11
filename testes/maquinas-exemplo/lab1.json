@@ -1,0 +1,112 @@
+{
+  "lab": "lab1",
+  "coletado_em": "2026-12-11 14:20",
+  "hostname": "LAB01-MODELO",
+  "so": {
+    "tipo": "windows",
+    "descricao": "Microsoft Windows 11 Pro 24H2",
+    "versao": "10.0.26100",
+    "build": "26100"
+  },
+  "hardware": {
+    "fabricante": "Dell Inc.",
+    "modelo": "OptiPlex 3080",
+    "serie": "ABC1234",
+    "cpu": "Intel(R) Core(TM) i5-10500 CPU @ 3.10GHz",
+    "nucleos": 6,
+    "threads": 12,
+    "ram_gb": 8
+  },
+  "disco": {
+    "total_gb": 237.9,
+    "usado_gb": 88.4,
+    "livre_gb": 149.5,
+    "perfis_gb": 6.2,
+    "fisico": {
+      "modelo": "KINGSTON SA400",
+      "tipo": "SSD",
+      "barramento": "SATA",
+      "total_gb": 240.1
+    }
+  },
+  "programas": [
+    {
+      "nome": "Microsoft Visual Studio Code",
+      "versao": "1.95.3",
+      "fabricante": "Microsoft Corporation",
+      "tamanho_mb": 380
+    },
+    {
+      "nome": "Git",
+      "versao": "2.47.1",
+      "fabricante": "The Git Development Community",
+      "tamanho_mb": 330
+    },
+    {
+      "nome": "Python 3.12.7 (64-bit)",
+      "versao": "3.12.7",
+      "fabricante": "Python Software Foundation",
+      "tamanho_mb": 110
+    },
+    {
+      "nome": "Python Launcher",
+      "versao": "3.12.7",
+      "fabricante": "Python Software Foundation",
+      "tamanho_mb": 2
+    },
+    {
+      "nome": "LibreOffice 24.8.3.2",
+      "versao": "24.8.3.2",
+      "fabricante": "The Document Foundation",
+      "tamanho_mb": 1100
+    },
+    {
+      "nome": "Eclipse Temurin JDK with Hotspot 21.0.5+11 (x64)",
+      "versao": "21.0.5.11",
+      "fabricante": "Eclipse Adoptium",
+      "tamanho_mb": 320
+    },
+    {
+      "nome": "MySQL Server 8.0",
+      "versao": "8.0.40",
+      "fabricante": "Oracle Corporation",
+      "tamanho_mb": 900
+    },
+    {
+      "nome": "Mozilla Firefox (x64 pt-BR)",
+      "versao": "133.0",
+      "fabricante": "Mozilla",
+      "tamanho_mb": 260
+    },
+    {
+      "nome": "Google Chrome",
+      "versao": "131.0",
+      "fabricante": "Google LLC",
+      "tamanho_mb": null
+    },
+    {
+      "nome": "7-Zip 24.08 (x64)",
+      "versao": "24.08",
+      "fabricante": "Igor Pavlov",
+      "tamanho_mb": 6
+    },
+    {
+      "nome": "Adobe Acrobat Reader (64-bit)",
+      "versao": "24.004",
+      "fabricante": "Adobe",
+      "tamanho_mb": 900
+    },
+    {
+      "nome": "PaperCut MF Client",
+      "versao": "23.0",
+      "fabricante": "PaperCut Software",
+      "tamanho_mb": 120
+    },
+    {
+      "nome": "Veyon",
+      "versao": "4.9.2",
+      "fabricante": "Veyon Solutions",
+      "tamanho_mb": 80
+    }
+  ]
+}
